@@ -1,8 +1,10 @@
 package ru.hollowhorizon.additions.questing.client;
 
-//? if >= 1.21.11 {
+//? if >= 1.21.1 {
 import dev.architectury.networking.NetworkManager;
 import dev.ftb.mods.ftbquests.net.CreateObjectMessage;
+//?}
+//? if >= 1.21.11 {
 import dev.ftb.mods.ftblibrary.client.config.editable.EditableString;
 import dev.ftb.mods.ftblibrary.client.config.gui.EditStringConfigOverlay;
 //?} else {
@@ -99,16 +101,18 @@ public final class EntityAttachmentActions {
         image.fixupAspectRatio(true);
         //? if >= 1.21.11 {
         NetworkManager.sendToServer(CreateObjectMessage.create(image, null));
-        //?} else {
+        //?} elif >= 1.21.1 {
+        /*NetworkManager.sendToServer(CreateObjectMessage.requestCreation(image, false));
+        *///?} else {
         /*chapter.addImage(image);
-        *///?}
         sendEditObject(chapter);
         screen.refreshQuestPanel();
+        *///?}
     }
 
     private static ChapterImage createChapterImage(Chapter chapter) {
         //? if >= 1.21.1 {
-        return new ChapterImage(chapter.getQuestFile().newID(), chapter);
+        return new ChapterImage(0L, chapter);
         //?} else {
         /*return new ChapterImage(chapter);
         *///?}

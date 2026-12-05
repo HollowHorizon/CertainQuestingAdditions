@@ -1,1 +1,2 @@
-Fixed latest FTB Quests version incompatibility on 1.21.1.
+- Update quest image creation for newer FTB Quests networking on 1.21.1;
+- Fixes ceil math around rows + cols calculations on 1.20.1 like in [1.21.1+](https://github.com/FTBTeam/FTB-Library/commit/93e69d2bf9a117f79bb6ea5e2714404a5d7a239c)

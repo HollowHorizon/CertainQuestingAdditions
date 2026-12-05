@@ -6,6 +6,9 @@
   "minVersion": "0.8",
   "refmap": "certain-questing-additions.refmap.json",
   "client": [
+    //? if =1.20.1 {
+    /*"ContextMenuMixin"
+    *///?}
   ],
   "mixins": [
     "ButtonAccessor",

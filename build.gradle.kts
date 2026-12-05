@@ -21,7 +21,7 @@ fun publishToken(propertyName: String, environmentName: String): String? {
 
 val ftbQuestsMinimumVersion = when (stonecutter.current.project.substringBeforeLast('-')) {
     "1.20.1" -> "2001.4.14"
-    "1.21.1" -> "2101.1.15"
+    "1.21.1" -> "2101.1.28"
     "1.21.11" -> "2111.1.5"
     else -> error("No minimum FTB Quests version configured for ${stonecutter.current.project}")
 }
@@ -72,7 +72,7 @@ dependencies {
 
     when (version) {
         "1.20.1" -> {
-            val ftblib = "2001.2.10"
+            val ftblib = "2001.2.13"
             val ftbquest = "2001.4.22"
             val ftbteams = "2001.3.1"
             val arch = "9.2.14"
@@ -97,10 +97,10 @@ dependencies {
         }
 
         "1.21.1" -> {
-            val ftblib = "2101.1.37"
-            val ftbquest = "2101.1.36"
+            val ftblib = "2101.1.40"
+            val ftbquest = "2101.1.39"
             val ftbteams = "2101.1.11"
-            val arch = "13.0.8"
+            val arch = "13.0.11"
             if (platform == "fabric") {
                 modImplementation("lib:ftb-library-fabric:$ftblib")
                 modImplementation("lib:ftb-quests-fabric:$ftbquest")
@@ -111,7 +111,7 @@ dependencies {
                 modImplementation("lib:ftb-library-neoforge:$ftblib")
                 modImplementation("lib:ftb-quests-neoforge:$ftbquest")
                 modImplementation("lib:ftb-teams-neoforge:$ftbteams")
-                modImplementation("lib:architectury:$arch-neoforge")
+                modImplementation("dev.architectury:architectury-neoforge:$arch")
             }
         }
 
