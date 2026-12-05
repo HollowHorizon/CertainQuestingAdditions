@@ -6,6 +6,7 @@ import dev.ftb.mods.ftblibrary.client.gui.IScreenWrapper;
 /*import dev.ftb.mods.ftblibrary.ui.IScreenWrapper;
 *///?}
 import dev.ftb.mods.ftbquests.client.gui.quests.QuestScreen;
+import dev.ftb.mods.ftbquests.client.gui.quests.ValidItemsScreen;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
 import ru.hollowhorizon.additions.questing.client.EmiRecipeScreenFallback;
@@ -16,6 +17,10 @@ final class EmiQuestScreenReturn {
 
     static Screen captureCurrentQuestScreen() {
         Screen screen = MinecraftClient.getInstance().currentScreen;
+        if (screen instanceof IScreenWrapper wrapper && wrapper.getGui() instanceof ValidItemsScreen validItems) {
+            screen = validItems.getPrevScreen();
+        }
+
         if (screen instanceof IScreenWrapper wrapper && wrapper.getGui() instanceof QuestScreen) {
             return screen;
         }

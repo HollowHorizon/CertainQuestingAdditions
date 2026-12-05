@@ -48,6 +48,7 @@ public interface QuestAnimationsConfig {
     *///?}
 
     BooleanValue SMOOTH_ANIMATIONS = APPEARANCE.addBoolean("smooth_animations", true);
+    BooleanValue CHAPTER_SCROLLBAR = APPEARANCE.addBoolean("chapter_scrollbar", true);
     BooleanValue SHADER_BACKGROUND = APPEARANCE.addBoolean("shader_background", false);
     IntValue BUTTON_HOVER_GLOW_ALPHA = APPEARANCE.addInt("button_hover_glow_alpha", 40)
             .range(0, 255);

@@ -24,6 +24,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import ru.hollowhorizon.additions.questing.client.Animator;
 import ru.hollowhorizon.additions.questing.client.FtbIconRenderer;
@@ -46,6 +47,15 @@ public abstract class ChapterPanelGroupButtonMixin extends ChapterPanel.ListButt
         super(panel, t, i);
     }
 
+    //? if >= 1.21.1 && < 1.21.11 {
+    /*@Redirect(method = "onClicked", at = @At(value = "INVOKE",
+            target = "Ldev/ftb/mods/ftbquests/quest/ChapterGroup;isFirstGroup()Z"))
+    private boolean cqa$isFirstMovableGroup(ChapterGroup group) {
+        // The default group occupies index zero and cannot be crossed.
+        return group.getQuestFile().getChapterGroups().indexOf(group) <= 1;
+    }
+
+    *///?}
     @Inject(method = "draw", at = @At("HEAD"), cancellable = true)
     private void onDraw(DrawContext graphics, Theme theme, int x, int y, int w, int h, CallbackInfo ci) {
         if (!QuestAnimationsConfig.PANEL_BUTTON_HOVER.get()) return;

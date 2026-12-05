@@ -61,6 +61,27 @@ This creates resource packs in `build/resourcepacks/` that support Minecraft 1.2
 - `magma.glsl`
 - `nebula.glsl`
 
+## Chapter scrollbar
+
+Turn off `Chapter list scrollbar` in CQA's Appearance settings to hide the bar and keep wheel scrolling.
+
+To customize the width and colors, add these entries under `[*]` in your resource pack's
+`assets/ftbquests/ftb_quests_theme.txt`. Reload client resources with F3+T after editing.
+
+```text
+[*]
+cqa_chapter_scrollbar_width: 5
+cqa_chapter_scrollbar_track: #252a32
+cqa_chapter_scrollbar_thumb: #939eaf
+cqa_chapter_scrollbar_hover: #c2cfe1
+cqa_chapter_scrollbar_drag: #f4f7fc
+```
+
+The width includes the side insets and defaults to 5 GUI pixels. Integer widths
+are clamped to 3-16, and invalid values use the default. Reopen the quest book
+after reloading resources to apply the new layout. Color keys accept `#RRGGBB`.
+All keys are optional.
+
 ## Development
 
 ### Prerequisites
